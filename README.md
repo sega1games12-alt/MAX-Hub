@@ -1,6 +1,6 @@
 # ⚡ MAX Hub (v2.0)
 
-[![Version](https://img.shields.io/badge/version-2.0-.svg?style=for-the-badge)](https://github.com/sega1games12-alt/MAX-Hub)
+[![Version](https://img.shields.io/badge/version-2.0.0-brightgreen.svg?style=for-the-badge)](https://github.com/sega1games12-alt/MAX-Hub)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Roblox](https://img.shields.io/badge/Platform-Roblox-red.svg?style=for-the-badge)](https://www.roblox.com/)
 [![Game](https://img.shields.io/badge/Game-Murder%20Mystery%202-orange.svg?style=for-the-badge)](https://www.roblox.com/games/142823291/Murder-Mystery-2)
