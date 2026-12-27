@@ -1,4 +1,4 @@
-# ⚡ MAX Hub (v1.8.2 GOLD)
+# ⚡ MAX Hub (v2.0)
 
 [![Version](https://img.shields.io/badge/version-1.8.2-gold.svg?style=for-the-badge)](https://github.com/sega1games12-alt/MAX-Hub)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
@@ -62,8 +62,27 @@ Copy this line and paste it into your executor (Solara, Delta, Xeno, etc.):
 *   **Low Power Mode** (for multi-window setups)
 
 ---
-
+### 💾 Configuration & UX
+- **Auto-save config** — all toggles, values and keybinds persist between sessions
+- **Keybind system** — bind any feature to a key (lives in config)
+- **Players tab** — live list with roles, distance, TP and spectate
+- **Murderer Warning** — pulsing red vignette + optional sound when murderer is nearby
+- **Custom background** — any asset ID for window and icon, auto-rollback on dead IDs
+- **Draggable stats overlay** — Ping/FPS/Coins/Role/Session total
+  
 ## 📝 Changelog
+### v2.0 (Current)
+- 🗂️ **UI Architecture:** Split Main into Farm / Combat / Move / Players tabs
+- ⚔️ **Combat rewrite:** Auto Shot and Kill Aura now use the same remote-firing logic as Auto End Round (shoots through walls, custom range)
+- 🛩️ **Fly overhaul:** Rewritten on BodyVelocity/BodyGyro — no inertia, no rubber-banding, adjustable speed
+- 🔮 **Liquid Glass v2:** Running sheen effect, glass panels, theme-aware stroke, fixed hover bug
+- 💾 **Config system:** Auto-save/load to JSON, survives script restart
+- ⌨️ **Keybinds:** Any feature on any key, stored in config
+- 👥 **Players tab:** Live role detection, distance, TP to player, spectate camera
+- ⚠️ **Murderer Warning:** Pulsing red vignette + optional sound when murderer within range (with hysteresis)
+- 🖼️ **Custom background:** Any asset ID with auto-rollback on dead assets
+- 🔔 **Notification queue:** Anti-spam, no overlapping
+- ⌨️ **RightShift** to toggle window visibility
 
 ### v1.8.2 (Current)
 *   🛡️ **Architecture:** Implemented RUN.alive() system — prevents GUI duplication on re-execution.
