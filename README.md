@@ -31,7 +31,7 @@ It features everything from a smart auto-farm with physics bypass to a trade cal
 
 Copy this line and paste it into your executor (Solara, Delta, Xeno, etc.):
 
-**loadstring(game:HttpGet("https://raw.githubusercontent.com/sega1games12-alt/MAX-Hub/main/hub.lua"))()**
+**loadstring(game:HttpGet("https://raw.githubusercontent.com/sega1games12-alt/MAX-Hub/refs/heads/main/hub.lua"))()**
 
 *Make sure the game is fully loaded before executing.*
 
