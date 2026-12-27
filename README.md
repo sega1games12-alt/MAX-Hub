@@ -84,7 +84,7 @@ Copy this line and paste it into your executor (Solara, Delta, Xeno, etc.):
 - 🔔 **Notification queue:** Anti-spam, no overlapping
 - ⌨️ **RightShift** to toggle window visibility
 
-### v1.8.2 (Current)
+### v1.8.2
 *   🛡️ **Architecture:** Implemented RUN.alive() system — prevents GUI duplication on re-execution.
 *   🏃 **Auto Farm v9:** Complete removal of Tween in favor of direct position interpolation (virtPos). Character now flies smoothly without falling into the void.
 *   🔄 **Auto End Round v2:** Reliable full-bag detection via CashBag and server remotes.
