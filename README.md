@@ -11,11 +11,19 @@ It features everything from a smart auto-farm with physics bypass to a trade cal
 ---
 
 ## 📸 Screenshots
-![Main UI](assets/RobloxScreenShot20261018_190851318.png)
-![Visuals](assets/RobloxScreenShot20261018_121518907.png)
-![Values](assets/RobloxScreenShot20261018_190810040.png)
-![Trade Calculator](assets/RobloxScreenShot20261018_190918354.png)
-![Settings](assets/RobloxScreenShot20261018_190912609.png)
+![Farm](assets/RobloxScreenShot20261227_124447241.png)
+![Combat](assets/RobloxScreenShot20261227_124450479.png)
+![Move](assets/RobloxScreenShot20261227_124501633.png)
+![Players](assets/RobloxScreenShot20261227_124511877.png)
+![Visuals](assets/RobloxScreenShot20261227_124518430.png)
+![Values](assets/RobloxScreenShot20261227_124531102.png)
+![Trade](assets/RobloxScreenShot20261227_124549450.png)
+![Settings-1/5](assets/RobloxScreenShot20261227_124608204.png)
+![Settings-2/5](assets/RobloxScreenShot20261227_124613265.png)
+![Settings-3/5](assets/RobloxScreenShot20261227_124622681.png)
+![Settings-4/5](assets/RobloxScreenShot20261227_124627920.png)
+![Settings-5/5](assets/RobloxScreenShot20261227_124631276.png)
+![Spectating](assets/RobloxScreenShot20261227_124714621.png)
 
 ---
 
