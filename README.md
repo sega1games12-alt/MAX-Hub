@@ -6,7 +6,7 @@
 [![Game](https://img.shields.io/badge/Game-Murder%20Mystery%202-orange.svg?style=for-the-badge)](https://www.roblox.com/games/142823291/Murder-Mystery-2)
 
 
-🎬 **Video overview:** https://youtu.be/OB_pL-3D1TY
+🎬 **Video overview:** https://www.youtube.com/watch?v=_TYa3lmW6Tc&t=5s
 
 
 **MAX Hub** is an advanced and optimized script hub for **Murder Mystery 2**. 
