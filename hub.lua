@@ -2860,3 +2860,95 @@ do
         getgenv().MurdererWarnSound = t or ""
     end})
 end
+do
+    local TSvc = game:GetService("TeleportService")
+    getgenv().ShareServerEnabled = false
+    local refreshServers
+
+    local function shareNow()
+        if game.JobId == "" then return end
+        pcall(function()
+            game:HttpGet(apiBase .. "/share?job=" .. game.JobId .. "&place=" .. tostring(game.PlaceId))
+        end)
+    end
+
+    PlayersTab:AddLabel({Text="🌐 HUB SERVERS"})
+    PlayersTab:AddToggle({Name="Share my server (others can join)", Default=false, Callback=function(v)
+        getgenv().ShareServerEnabled = v
+        if v then task.spawn(shareNow) end
+    end})
+    local srvInfo = PlayersTab:AddLabel({Text="нажми Refresh"})
+    PlayersTab:AddButton({Name="Refresh servers", Callback=function() refreshServers() end})
+    local srvPanel = PlayersTab:AddRaw(0)
+    local srvLayout = Instance.new("UIListLayout")
+    srvLayout.Parent = srvPanel
+    srvLayout.SortOrder = Enum.SortOrder.LayoutOrder
+    srvLayout.Padding = UDim.new(0, 3)
+
+    local srvRows = {}
+    local function clearSrv()
+        for _, r in ipairs(srvRows) do if r then r:Destroy() end end
+        srvRows = {}
+    end
+
+    refreshServers = function()
+        srvInfo.Text = "загрузка..."
+        task.spawn(function()
+            local ok, body = pcall(function() return game:HttpGet(apiBase .. "/servers") end)
+            if not ok then srvInfo.Text = "❌ offline" return end
+            local ok2, d = pcall(function() return HttpService:JSONDecode(body) end)
+            if not ok2 or type(d) ~= "table" or not d.servers then srvInfo.Text = "❌ format" return end
+            clearSrv()
+            local n = 0
+            for _, s in ipairs(d.servers) do
+                n = n + 1
+                local F = Instance.new("Frame")
+                F.Parent = srvPanel
+                F.BackgroundColor3 = Color3.fromRGB(40, 40, 46)
+                F.BorderSizePixel = 0
+                F.Size = UDim2.new(1, 0, 0, 30)
+                local c = Instance.new("UICorner") c.CornerRadius = UDim.new(0, 6) c.Parent = F
+                local L = Instance.new("TextLabel")
+                L.Parent = F L.BackgroundTransparency = 1
+                L.Size = UDim2.new(1, -96, 1, 0) L.Position = UDim2.new(0, 10, 0, 0)
+                L.Font = Enum.Font.Gotham L.TextSize = 11
+                L.TextXAlignment = Enum.TextXAlignment.Left
+                L.TextColor3 = Color3.fromRGB(200, 200, 205)
+                local mine = (s.job == game.JobId)
+                L.Text = (mine and "▶ " or "") .. tostring(s.job):sub(1, 8) .. "… · " .. tostring(s.age) .. "s" .. (mine and " (you)" or "")
+                local B = Instance.new("TextButton")
+                B.Parent = F B.BorderSizePixel = 0
+                B.Size = UDim2.new(0, 80, 0, 22) B.Position = UDim2.new(1, -88, 0.5, -11)
+                B.Font = Enum.Font.GothamBold B.TextSize = 11
+                B.TextColor3 = Color3.fromRGB(235, 235, 235)
+                local bc = Instance.new("UICorner") bc.CornerRadius = UDim.new(0, 4) bc.Parent = B
+                if mine then
+                    B.Text = "HERE" B.BackgroundColor3 = Color3.fromRGB(55, 55, 62)
+                else
+                    B.Text = "JOIN" B.BackgroundColor3 = Color3.fromRGB(60, 70, 95)
+                    B.MouseButton1Click:Connect(function()
+                        OrionLib:MakeNotification({Name="Servers", Content="Телепорт в сервер "..tostring(s.job):sub(1, 8), Time=2})
+                        pcall(function() TSvc:TeleportToPlaceInstance(s.place, s.job, LocalPlayer) end)
+                    end)
+                end
+                table.insert(srvRows, F)
+            end
+            srvPanel.Size = UDim2.new(1, -4, 0, math.max(n * 33 - 3, 0))
+            srvInfo.Text = n .. " серверов с хабом (у них включён share)"
+        end)
+    end
+
+    task.spawn(function()
+        while RUN.alive() do
+            task.wait(60)
+            if getgenv().ShareServerEnabled then shareNow() end
+        end
+    end)
+    task.spawn(function()
+        while RUN.alive() do
+            task.wait(30)
+            pcall(refreshServers)
+        end
+    end)
+    RUN.cleanups[#RUN.cleanups+1] = clearSrv
+end
