@@ -726,21 +726,28 @@ end
 local function iv(h,tc) if not h or not tc then return false end local o=Camera.CFrame.Position local d=(h.Position-o).Unit*500 local rp=RaycastParams.new() rp.FilterType=Enum.RaycastFilterType.Exclude rp.FilterDescendantsInstances={LocalPlayer.Character,tc} local rr=workspace:Raycast(o,d,rp) return not (rr and rr.Instance and rr.Instance.CanCollide and not rr.Instance:IsDescendantOf(tc)) end
 local function autoShotFire() local c=LocalPlayer.Character local t=c and c:FindFirstChildOfClass("Tool") if not t or t.Name~="Gun" then return end local h,tc=gmh() if not h then return end if iv(h,tc) then local handle=t:FindFirstChild("Handle") if handle then local oldCFrame=handle.CFrame handle.CFrame=CFrame.new(handle.Position,h.Position) t:Activate() task.defer(function() if handle and handle.Parent then handle.CFrame=oldCFrame end end) else t:Activate() end end end
 
-local function applyHighlight(p,c,en) local ch=p.Character if not ch then return end local hl=ch:FindFirstChild("MAXHubHighlight") local bgui=ch:FindFirstChild("MAXHubBillboard") if not en then if hl then hl:Destroy() end if bgui then bgui:Destroy() end return end if not hl then hl=Instance.new("Highlight") hl.Name="MAXHubHighlight" hl.OutlineColor=Color3.new(1,1,1) hl.OutlineTransparency=0.2 hl.FillTransparency=0.6 hl.Parent=ch end hl.FillColor=c local hrp=ch:FindFirstChild("HumanoidRootPart") if not hrp then return end if not bgui then bgui=Instance.new("BillboardGui") bgui.Name="MAXHubBillboard" bgui.Size=UDim2.new(0,160,0,40) bgui.AlwaysOnTop=true bgui.ExtentsOffset=Vector3.new(0,3,0) bgui.Parent=ch local tl=Instance.new("TextLabel") tl.Name="InfoLabel" tl.Size=UDim2.new(1,0,1,0) tl.BackgroundTransparency=1 tl.Font=Enum.Font.GothamBold tl.TextSize=13 tl.TextStrokeTransparency=0.3 tl.TextStrokeColor3=Color3.new(0,0,0) tl.Parent=bgui end local myHRP=LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") if myHRP and bgui:FindFirstChild("InfoLabel") then local dist=math.floor((hrp.Position-myHRP.Position).Magnitude) local rn="Innocent" if c==Color3.fromRGB(255,0,0) then rn="MURDER" elseif c==Color3.fromRGB(0,0,255) then rn="SHERIFF" end bgui.InfoLabel.TextColor3=c bgui.InfoLabel.Text=p.Name.."\n["..rn.." | "..dist.."m]" end end
+local function applyHighlight(p,c,en,tag) local ch=p.Character if not ch then return end local hl=ch:FindFirstChild("MAXHubHighlight") local bgui=ch:FindFirstChild("MAXHubBillboard") if not en then if hl then hl:Destroy() end if bgui then bgui:Destroy() end return end if not hl then hl=Instance.new("Highlight") hl.Name="MAXHubHighlight" hl.OutlineTransparency=0.2 hl.FillTransparency=0.6 hl.Parent=ch end hl.FillColor=c hl.OutlineColor = tag and Color3.fromRGB(0,255,255) or Color3.new(1,1,1) local hrp=ch:FindFirstChild("HumanoidRootPart") if not hrp then return end if not bgui then bgui=Instance.new("BillboardGui") bgui.Name="MAXHubBillboard" bgui.Size=UDim2.new(0,160,0,40) bgui.AlwaysOnTop=true bgui.ExtentsOffset=Vector3.new(0,3,0) bgui.Parent=ch local tl=Instance.new("TextLabel") tl.Name="InfoLabel" tl.Size=UDim2.new(1,0,1,0) tl.BackgroundTransparency=1 tl.Font=Enum.Font.GothamBold tl.TextSize=13 tl.TextStrokeTransparency=0.3 tl.TextStrokeColor3=Color3.new(0,0,0) tl.Parent=bgui end local myHRP=LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") if myHRP and bgui:FindFirstChild("InfoLabel") then local dist=math.floor((hrp.Position-myHRP.Position).Magnitude) local rn="Innocent" if c==Color3.fromRGB(255,0,0) then rn="MURDER" elseif c==Color3.fromRGB(0,0,255) then rn="SHERIFF" elseif c==Color3.fromRGB(0,255,255) then rn="HUB" end local nameLine=(tag and (tag.." ") or "")..p.Name bgui.InfoLabel.TextColor3=c bgui.InfoLabel.Text=nameLine.."\n["..rn.." | "..dist.."m]" end end
 local playerColors={} task.spawn(function() while RUN.alive() and task.wait(0.3) do if not getgenv().RoleESPEnabled and not getgenv().PlayerESPEnabled then table.clear(playerColors) continue end for _,p in ipairs(Players:GetPlayers()) do if p==LocalPlayer then continue end if getgenv().RoleESPEnabled then local ch=p.Character local b=p:FindFirstChild("Backpack") if (ch and ch:FindFirstChild("Knife")) or (b and b:FindFirstChild("Knife")) then playerColors[p]=Color3.fromRGB(255,0,0) elseif (ch and ch:FindFirstChild("Gun")) or (b and b:FindFirstChild("Gun")) then playerColors[p]=Color3.fromRGB(0,0,255) else playerColors[p]=Color3.fromRGB(0,255,0) end elseif getgenv().PlayerESPEnabled then playerColors[p]=Color3.fromRGB(255,255,0) end end end end)
 local lastESP = 0
+local hubUserIds = {}
 RUN.track(RunService.RenderStepped:Connect(function()
     if getgenv().RainbowUIEnabled then
         OrionLib:ChangeThemeColor(Color3.fromHSV((tick() * 0.2) % 1, 1, 1))
     end
-    if getgenv().PlayerESPEnabled or getgenv().RoleESPEnabled then
+    if getgenv().PlayerESPEnabled or getgenv().RoleESPEnabled or getgenv().HubUsersESPEnabled then
         local now = tick()
         if now - lastESP < 0.2 then return end
         lastESP = now
         for _, p in ipairs(Players:GetPlayers()) do
             if p == LocalPlayer then continue end
-            if p.Character and p.Character:FindFirstChild("HumanoidRootPart") and playerColors[p] then
-                applyHighlight(p, playerColors[p], true)
+            local ch = p.Character
+            if ch and ch:FindFirstChild("HumanoidRootPart") then
+                local isHub = hubUserIds[p.UserId] == true
+                local col = playerColors[p]
+                if not col and isHub then col = Color3.fromRGB(0, 255, 255) end
+                if col then
+                    applyHighlight(p, col, true, isHub and "⚡MAX" or nil)
+                end
             end
         end
     end
@@ -1960,7 +1967,13 @@ do
     local sid = HttpService:GenerateGUID(false)
 
     local function ping()
-        local ok, res = pcall(function() return game:HttpGet(apiBase .. "/ping?id=" .. sid) end)
+                    local ok, res = pcall(function()
+                local u = apiBase .. "/ping?id=" .. sid
+                if getgenv().HubPresenceEnabled then
+                    u = u .. "&uid=" .. tostring(LocalPlayer.UserId) .. "&job=" .. game.JobId
+                end
+                return game:HttpGet(u)
+            end)
         if ok and res then
             local ok2, d = pcall(function() return HttpService:JSONDecode(res) end)
             if ok2 and type(d) == "table" and d.online then
@@ -2951,4 +2964,37 @@ do
         end
     end)
     RUN.cleanups[#RUN.cleanups+1] = clearSrv
+end
+do
+    VisualsTab:AddLabel({Text="⚡ HUB USERS"})
+    VisualsTab:AddToggle({Name="Hub Users ESP (⚡MAX)", Default=false, Callback=function(v)
+        getgenv().HubUsersESPEnabled = v
+        if not v then
+            for uid in pairs(hubUserIds) do
+                local p = Players:GetPlayerByUserId(uid)
+                if p and not playerColors[p] then applyHighlight(p, nil, false) end
+            end
+            table.clear(hubUserIds)
+        end
+    end})
+    VisualsTab:AddToggle({Name="Let hub users see me (⚡)", Default=false, Callback=function(v)
+        getgenv().HubPresenceEnabled = v
+    end})
+
+    task.spawn(function()
+        while RUN.alive() do
+            if getgenv().HubUsersESPEnabled and game.JobId ~= "" then
+                local ok, body = pcall(function() return game:HttpGet(apiBase .. "/who?job=" .. game.JobId) end)
+                if ok then
+                    local ok2, d = pcall(function() return HttpService:JSONDecode(body) end)
+                    if ok2 and type(d) == "table" and d.users then
+                        local set = {}
+                        for _, uid in ipairs(d.users) do set[tonumber(uid)] = true end
+                        hubUserIds = set
+                    end
+                end
+            end
+            task.wait(20)
+        end
+    end)
 end
