@@ -1,9 +1,13 @@
-# ⚡ MAX Hub (v2.0)
+# ⚡ MAX Hub (v2.1)
 
-[![Version](https://img.shields.io/badge/version-2.0.0-brightgreen.svg?style=for-the-badge)](https://github.com/sega1games12-alt/MAX-Hub)
+[![Version](https://img.shields.io/badge/version-2.1.0-brightgreen.svg?style=for-the-badge)](https://github.com/sega1games12-alt/MAX-Hub)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Roblox](https://img.shields.io/badge/Platform-Roblox-red.svg?style=for-the-badge)](https://www.roblox.com/)
 [![Game](https://img.shields.io/badge/Game-Murder%20Mystery%202-orange.svg?style=for-the-badge)](https://www.roblox.com/games/142823291/Murder-Mystery-2)
+
+
+🎬 **Video overview:** https://youtu.be/OB_pL-3D1TY
+
 
 **MAX Hub** is an advanced and optimized script hub for **Murder Mystery 2**. 
 It features everything from a smart auto-farm with physics bypass to a trade calculator and visual effects.
@@ -11,19 +15,29 @@ It features everything from a smart auto-farm with physics bypass to a trade cal
 ---
 
 ## 📸 Screenshots
-![Farm](assets/RobloxScreenShot20261227_124447241.png)
-![Combat](assets/RobloxScreenShot20261227_124450479.png)
-![Move](assets/RobloxScreenShot20261227_124501633.png)
-![Players](assets/RobloxScreenShot20261227_124511877.png)
-![Visuals](assets/RobloxScreenShot20261227_124518430.png)
-![Values](assets/RobloxScreenShot20261227_124531102.png)
-![Trade](assets/RobloxScreenShot20261227_124549450.png)
-![Settings-1/5](assets/RobloxScreenShot20261227_124608204.png)
-![Settings-2/5](assets/RobloxScreenShot20261227_124613265.png)
-![Settings-3/5](assets/RobloxScreenShot20261227_124622681.png)
-![Settings-4/5](assets/RobloxScreenShot20261227_124627920.png)
-![Settings-5/5](assets/RobloxScreenShot20261227_124631276.png)
-![Spectating](assets/RobloxScreenShot20261227_124714621.png)
+
+| Farm | Combat | Move |
+|:---:|:---:|:---:|
+| ![Farm](assets/RobloxScreenShot20261227_124447241.png) | ![Combat](assets/RobloxScreenShot20261227_124450479.png) | ![Move](assets/RobloxScreenShot20261227_124501633.png) |
+
+| Players | Visuals | Spectating |
+|:---:|:---:|:---:|
+| ![Players](assets/RobloxScreenShot20261227_124511877.png) | ![Visuals](assets/RobloxScreenShot20261227_124518430.png) | ![Spectating](assets/RobloxScreenShot20261227_124714621.png) |
+
+| Values | Trade |
+|:---:|:---:|
+| ![Values](assets/RobloxScreenShot20261227_124531102.png) | ![Trade](assets/RobloxScreenShot20261227_124549450.png) |
+
+<details>
+<summary>⚙️ Settings (5 screenshots)</summary>
+
+![Settings 1](assets/RobloxScreenShot20261227_124608204.png)
+![Settings 2](assets/RobloxScreenShot20261227_124613265.png)
+![Settings 3](assets/RobloxScreenShot20261227_124622681.png)
+![Settings 4](assets/RobloxScreenShot20261227_124627920.png)
+![Settings 5](assets/RobloxScreenShot20261227_124631276.png)
+
+</details>
 
 ---
 
@@ -38,6 +52,11 @@ Copy this line and paste it into your executor (Solara, Delta, Xeno, etc.):
 ---
 
 ## ✨ Features
+### 🌐 Community (v2.1)
+- **Hub Servers** — see live servers where MAX Hub users enabled sharing, one-click **JOIN** via teleport
+- **Share my server** — opt-in: let other hub users find and join your server
+- **Hub Users ESP** — hub users in your server get a cyan outline + ⚡MAX tag
+- **Let hub users see me** — opt-in broadcast; nobody is tracked without consent, entries expire after 3 min
 
 ### 💰 Auto Farm
 *   **Smart Flight:** Physics bypass (noclip + velocity stabilization) — you won't fall through the map.
@@ -79,7 +98,12 @@ Copy this line and paste it into your executor (Solara, Delta, Xeno, etc.):
 - **Draggable stats overlay** — Ping/FPS/Coins/Role/Session total
   
 ## 📝 Changelog
-### v2.0 (Current)
+### v2.1 (Current)
+- 🌐 **Hub Servers list** (Players tab): live servers of opted-in hub users + JOIN button
+- ⚡ **Hub Users ESP**: cyan highlight + ⚡MAX tag for hub users in your server (both sides opt-in)
+- 🔒 Privacy-first: sharing and visibility are explicit toggles, presence auto-expires
+  
+### v2.0
 - 🗂️ **UI Architecture:** Split Main into Farm / Combat / Move / Players tabs
 - ⚔️ **Combat rewrite:** Auto Shot and Kill Aura now use the same remote-firing logic as Auto End Round (shoots through walls, custom range)
 - 🛩️ **Fly overhaul:** Rewritten on BodyVelocity/BodyGyro — no inertia, no rubber-banding, adjustable speed
