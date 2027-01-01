@@ -386,7 +386,7 @@ return W end
 function Orion:Init() end
 return Orion end)()
 
-local Window=OrionLib:MakeWindow({Name="⚡ MAX Hub v2.0"}) OrionLib:Init()
+local Window=OrionLib:MakeWindow({Name="⚡ MAX Hub v2.1"}) OrionLib:Init()
 local MainTab=Window:MakeTab({Name="🌾 Farm"})
 local CombatTab=Window:MakeTab({Name="⚔️ Combat"})
 local MoveTab=Window:MakeTab({Name="🏃 Move"})
